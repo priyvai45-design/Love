@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message From Priyansh 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+height:100vh;overflow:hidden;
+background:linear-gradient(-45deg,#ffd1e3,#ffe8f1,#ffd8ea,#fff0f7);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+display:flex;justify-content:center;align-items:center;
+}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+
+.screen{
+width:90%;max-width:650px;background:rgba(255,255,255,.8);
+backdrop-filter:blur(10px);
+padding:30px;border-radius:30px;text-align:center;
+box-shadow:0 10px 40px rgba(255,105,180,.25);
+display:none;position:relative;z-index:10;
+}
+.active{display:block}
+h1,h2{color:#ff4f8b}
+p{margin:15px 0;color:#555}
+.btn{
+border:none;padding:14px 28px;border-radius:999px;
+cursor:pointer;font-size:18px;margin:10px;
+}
+.primary{background:#ff4f8b;color:white}
+.secondary{background:white;border:2px solid #ff9dbf}
+#bar{width:0;height:12px;background:#ff4f8b;border-radius:99px}
+.progress{width:100%;height:12px;background:#ffd7e8;border-radius:99px;margin-top:20px}
+.heart,.petal{
+position:fixed;pointer-events:none;animation:fall 10s linear infinite;
+}
+@keyframes fall{
+from{transform:translateY(-100px)}
+to{transform:translateY(110vh)}
+}
+#msg{
+margin-top:15px;
+padding:12px;
+background:#fff0f6;
+border-radius:15px;
+display:none;
+color:#ff4f8b;
+font-weight:bold;
+}
+#letter{display:none;text-align:left;line-height:1.8}
+.confetti{
+position:fixed;
+font-size:24px;
+animation:boom 3s linear forwards;
+pointer-events:none;
+}
+@keyframes boom{
+from{opacity:1;transform:translateY(0) rotate(0)}
+to{opacity:0;transform:translateY(-500px) rotate(720deg)}
+}
+</style>
+</head>
+<body>
+
+<div id="s1" class="screen active">
+<h1>A Message From Priyansh 💖</h1>
+<p>Loading something special...</p>
+<div class="progress"><div id="bar"></div></div>
+</div>
+
+<div id="s2" class="screen">
+<h1>Hi Someone? 🌸</h1>
+<p>I made this little website for you.</p>
+<p>Please don't leave yet 😭</p>
+<button class="btn primary" onclick="next(3)">Continue ➜</button>
+</div>
+
+<div id="s3" class="screen">
+<h2>Quick Question 😌</h2>
+<p>What's the cutest animal?</p>
+<button class="btn primary" onclick="next(4)">🐱 Cat</button>
+<button class="btn primary" onclick="next(4)">🐶 Dog</button>
+<button class="btn primary" onclick="next(4)">🦦 Otter</button>
+</div>
+
+<div id="s4" class="screen">
+<h2>Good Choice 🌸</h2>
+<p>One more question...</p>
+<p>Who is the coolest person?</p>
+<button class="btn primary" onclick="next(5)">😎 Priyansh</button>
+<button class="btn primary" onclick="next(5)">😎 Priyansh</button>
+<button class="btn primary" onclick="next(5)">😎 Priyansh</button>
+</div>
+
+<div id="s5" class="screen">
+<h1>💖 Will You Be My GF? 💖</h1>
+<p>You make every day a little brighter ✨</p>
+
+<button id="yes" class="btn primary">YES 💕</button>
+<button id="no" class="btn secondary">NO 😭</button>
+
+<div id="msg"></div>
+
+<div id="letter">
+<h2>💌 She Said Yes!</h2>
+<p>
+Dear Someone?,<br><br>
+You just made me the happiest person alive. 🌸<br><br>
+Thank you for saying yes and for giving this a chance.<br>
+I don't know what the future holds, but I know I'll always remember this moment. ❤️<br><br>
+With lots of smiles,<br>
+❤️ Priyansh
+</p>
+</div>
+</div>
+
+<script>
+let w=0;
+let loader=setInterval(()=>{
+w+=2;
+document.getElementById('bar').style.width=w+'%';
+if(w>=100){
+clearInterval(loader);
+next(2);
+}
+},40);
+
+function next(n){
+document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+document.getElementById('s'+n).classList.add('active');
+}
+
+const msgs=[
+"By Priyansh: Are you sure? 🥺",
+"By Priyansh: The YES button misses you 😭",
+"By Priyansh: Pretty please? 💖",
+"By Priyansh: My coding career depends on this 💀",
+"By Priyansh: Come on now 🌸",
+"By Priyansh: Just one click 😎",
+"By Priyansh: Plot twist: NO isn't an option 😂"
+];
+
+const no=document.getElementById('no');
+const msg=document.getElementById('msg');
+
+function dodge(){
+let x=Math.random()*(window.innerWidth-150);
+let y=Math.random()*(window.innerHeight-80);
+no.style.position='fixed';
+no.style.left=x+'px';
+no.style.top=y+'px';
+msg.style.display='block';
+msg.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+no.addEventListener('mouseover',dodge);
+no.addEventListener('click',dodge);
+no.addEventListener('touchstart',dodge);
+
+document.getElementById('yes').onclick=()=>{
+document.getElementById('yes').style.display='none';
+document.getElementById('no').style.display='none';
+msg.style.display='none';
+document.getElementById('letter').style.display='block';
+
+for(let i=0;i<150;i++){
+let c=document.createElement('div');
+c.className='confetti';
+c.innerHTML=['💖','💕','🌸','✨','💗'][Math.floor(Math.random()*5)];
+c.style.left=Math.random()*100+'vw';
+c.style.bottom='0';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+};
+
+setInterval(()=>{
+let h=document.createElement('div');
+h.className=Math.random()>.5?'heart':'petal';
+h.innerHTML=Math.random()>.5?'💖':'🌸';
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(20+Math.random()*20)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),10000);
+},300);
+</script>
+</body>
+</html>
